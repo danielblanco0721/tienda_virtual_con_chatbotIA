@@ -1,32 +1,26 @@
-# Entornos virtuales
+# Entornos virtuales específicos
+rasa_env/
 venv/
 env/
-ENV/
-virtualenv/
 
 # Archivos de Python
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-.Python
 
-# Entornos de desarrollo
-.idea/
-.vscode/
-*.swp
-*.swo
+# Modelos de Rasa (pueden ser grandes)
+models/
+*.tar.gz
 
-# Archivos de base de datos (si usas SQLite)
-*.db
-*.sqlite3
+# Logs y cache
+*.log
+.cache/
 
-# Archivos de entorno (variables de entorno)
+# Archivos de entorno
 .env
 .env.local
 
-# Logs
-*.log
-
-# Archivos temporales
-*.tmp
+# Sistemas operativos
+.DS_Store
+Thumbs.db
