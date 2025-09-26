@@ -1,0 +1,52 @@
+version: "3.1"
+
+rules:
+- rule: Despedirse cuando el usuario se despida
+  steps:
+  - intent: despedir
+  - action: utter_adios
+
+- rule: Responder sobre ser bot  # CAMBIAR ESTA REGLA
+  steps:
+  - intent: desafio_bot
+  - action: utter_soy_bot # Cambiar a utter_soy_bot  
+
+- rule: Proporcionar menú inmediatamente
+  steps:
+  - intent: pedir_menu
+  - action: utter_menu_principal
+
+- rule: Dar horarios inmediatamente
+  steps:
+  - intent: preguntar_horarios
+  - action: utter_horarios
+
+- rule: Dar promociones inmediatamente
+  steps:
+  - intent: preguntar_promociones
+  - action: utter_promociones
+
+# AGREGA ESTA NUEVA REGLA:
+- rule: Iniciar proceso de pedido
+  steps:
+  - intent: hacer_pedido
+  - action: utter_bienvenida
+  - action: utter_pedir_nombre
+
+- rule: Manejar no entendido
+  steps:
+  - intent: nlu_fallback
+  - action: utter_no_entendí
+
+#- rule: Continuar pedido después de recomendación
+#  steps:
+#  - intent: pedir_recomendacion
+#  - action: utter_recomendacion
+#  - intent: afirmar
+#  - action: utter_personalizar_hamburguesa
+
+#Validar
+#- rule: Confirmar pedido completado
+#  steps:
+#  - intent: afirmar
+#  - action: utter_resumen_pedido

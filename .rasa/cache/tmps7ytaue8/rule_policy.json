@@ -1,0 +1,37 @@
+{
+  "lookup": {
+    "rules": {
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"preguntar_promociones\"}}]": "utter_promociones",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"preguntar_promociones\"}}, {\"prev_action\": {\"action_name\": \"utter_promociones\"}, \"user\": {\"intent\": \"preguntar_promociones\"}}]": "action_listen",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"nlu_fallback\"}}]": "utter_no_entendí",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"nlu_fallback\"}}, {\"prev_action\": {\"action_name\": \"utter_no_entend\\u00ed\"}, \"user\": {\"intent\": \"nlu_fallback\"}}]": "action_listen",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"preguntar_horarios\"}}]": "utter_horarios",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"preguntar_horarios\"}}, {\"prev_action\": {\"action_name\": \"utter_horarios\"}, \"user\": {\"intent\": \"preguntar_horarios\"}}]": "action_listen",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"despedir\"}}]": "utter_adios",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"despedir\"}}, {\"prev_action\": {\"action_name\": \"utter_adios\"}, \"user\": {\"intent\": \"despedir\"}}]": "action_listen",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"pedir_menu\"}}]": "utter_menu_principal",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"pedir_menu\"}}, {\"prev_action\": {\"action_name\": \"utter_menu_principal\"}, \"user\": {\"intent\": \"pedir_menu\"}}]": "action_listen",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"hacer_pedido\"}}]": "utter_bienvenida",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"hacer_pedido\"}}, {\"prev_action\": {\"action_name\": \"utter_bienvenida\"}, \"user\": {\"intent\": \"hacer_pedido\"}}]": "utter_pedir_nombre",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"hacer_pedido\"}}, {\"prev_action\": {\"action_name\": \"utter_bienvenida\"}, \"user\": {\"intent\": \"hacer_pedido\"}}, {\"prev_action\": {\"action_name\": \"utter_pedir_nombre\"}, \"user\": {\"intent\": \"hacer_pedido\"}}]": "action_listen",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"desafio_bot\"}}]": "utter_soy_bot",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"desafio_bot\"}}, {\"prev_action\": {\"action_name\": \"utter_soy_bot\"}, \"user\": {\"intent\": \"desafio_bot\"}}]": "action_listen"
+    },
+    "rule_only_slots": [],
+    "rule_only_loops": [],
+    "rules_for_loop_unhappy_path": {},
+    "rules_not_in_stories": [
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"desafio_bot\"}}]",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"despedir\"}}, {\"prev_action\": {\"action_name\": \"utter_adios\"}, \"user\": {\"intent\": \"despedir\"}}]",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"despedir\"}}]",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"nlu_fallback\"}}]",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"pedir_menu\"}}]",
+      "predicting default action with intent session_start",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"desafio_bot\"}}, {\"prev_action\": {\"action_name\": \"utter_soy_bot\"}, \"user\": {\"intent\": \"desafio_bot\"}}]",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"nlu_fallback\"}}, {\"prev_action\": {\"action_name\": \"utter_no_entend\\u00ed\"}, \"user\": {\"intent\": \"nlu_fallback\"}}]",
+      "predicting default action with intent back",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"pedir_menu\"}}, {\"prev_action\": {\"action_name\": \"utter_menu_principal\"}, \"user\": {\"intent\": \"pedir_menu\"}}]",
+      "predicting default action with intent restart"
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+version: "3.1"
+
+stories:
+- story: Camino feliz con pedido completo
+  steps:
+  - intent: saludar
+  - action: utter_bienvenida
+  - intent: afirmar
+  - action: utter_pedir_nombre
+  - intent: proporcionar_nombre
+    entities:
+    - nombre
+  - action: action_guardar_nombre
+  - action: utter_menu_principal
+  - intent: pedir_hamburguesas
+  - action: utter_personalizar_hamburguesa
+  - intent: afirmar
+  - action: action_guardar_hamburguesa
+  - intent: pedir_acompanamientos
+  - action: utter_opciones_acompanamientos
+  - intent: afirmar
+  - action: action_guardar_acompanamiento
+  - intent: pedir_bebidas
+  - action: utter_opciones_bebidas
+  - intent: afirmar
+  - action: action_guardar_bebida
+  - intent: negar
+  - action: utter_confirmar_pedido_completo
+  - intent: afirmar
+  - action: utter_opciones_entrega
+  - intent: proporcionar_nombre
+  - action: action_procesar_entrega
+  - action: utter_metodos_pago
+  - intent: afirmar
+  - action: action_confirmar_pedido
+  - action: utter_despedida_final
+
+- story: Pedido directo sin consultas
+  steps:
+  - intent: hacer_pedido
+  - action: utter_bienvenida
+  - action: utter_pedir_nombre
+
+- story: Consulta de información
+  steps:
+  - intent: preguntar_horarios
+  - action: utter_horarios
+  - intent: preguntar_promociones
+  - action: utter_promociones
+
+
+- story: Manejo de quejas
+  steps:
+  - intent: reportar_problema
+  - action: utter_manejo_quejas
+  - intent: proporcionar_nombre
+  - action: action_guardar_nombre
+  - action: utter_ofrecer_ayuda
+  - intent: afirmar
+  - action: utter_menu_principal
+
+- story: Usuario de mal humor que se anima
+  steps:
+  - intent: saludar
+  - action: utter_bienvenida
+  - intent: mal_humor
+  - action: utter_animar
+  - action: utter_ofrecer_ayuda
+  - intent: afirmar
+  - action: utter_menu_principal
+
+- story: Usuario pide recomendación
+  steps:
+  - intent: pedir_recomendacion
+  - action: utter_recomendacion
+  - intent: afirmar
+  - action: utter_personalizar_hamburguesa
+
+- story: Usuario pide recomendación pero quiere ver más opciones
+  steps:
+  - intent: pedir_recomendacion
+  - action: utter_recomendacion
+  - intent: negar
+  - action: utter_menu_principal
+
+- story: Recomendación y continuación
+  steps:
+  - intent: pedir_recomendacion
+  - action: utter_recomendacion
+  - intent: afirmar
+  - action: utter_personalizar_hamburguesa  # Continúa con la personalización
+
+- story: Recomendación pero ver menú completo
+  steps:
+  - intent: pedir_recomendacion
+  - action: utter_recomendacion
+  - intent: negar
+  - action: utter_menu_principal  # Muestra el menú completo
+
+- story: Usuario afirma después de recomendación
+  steps:
+  - intent: afirmar
+  - action: utter_personalizar_hamburguesa
+    # Esta story se activará cuando el usuario diga "sí" después de una recomendación

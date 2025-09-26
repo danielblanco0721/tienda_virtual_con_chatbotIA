@@ -1,0 +1,202 @@
+version: "3.1"
+
+intents:
+  - saludar
+  - despedir
+  - afirmar
+  - negar
+  - buen_humor
+  - mal_humor
+  - desafio_bot
+  - pedir_menu
+  - pedir_hamburguesas
+  - pedir_acompanamientos
+  - pedir_bebidas
+  - pedir_postres
+  - proporcionar_nombre
+  - hacer_pedido
+  - preguntar_horarios
+  - preguntar_promociones
+  - preguntar_ingredientes
+  - reportar_problema
+  - informacion_nutricional
+  - pedir_recomendacion  # ← Agrega esta línea
+
+entities:
+  - nombre
+  - hamburguesa
+  - acompanamiento
+  - bebida
+  - postre
+  - punto_coccion
+  - metodo_entrega
+  - metodo_pago
+
+slots:
+  nombre_cliente:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: nombre
+  
+  pedido_actual:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_text
+
+responses:
+  utter_bienvenida:
+  - text: "¡Hola! Bienvenido a QuickBite 🍔 ¿En qué puedo ayudarte hoy?"
+  - text: "¡Buenos días/tardes! Soy tu asistente de QuickBite. ¿Listo para ordenar?"
+  - text: "¡Hola! ¿Qué tal tu día? Estoy aquí para ayudarte con tu pedido 🍟"
+
+  utter_pedir_nombre:
+  - text: "Para personalizar tu experiencia, ¿podrías decirme tu nombre?"
+  - text: "Perfecto, ¿cómo te llamas para tu pedido?"
+  - text: "¡Genial! ¿Cuál es tu nombre para registrar tu orden?"
+
+  utter_menu_principal:
+  - text: |
+      🍔 **¡Tenemos estas deliciosas opciones para ti!** 🍔
+      
+      **HAMBURGUESAS:**
+      • Clásica - $5.99
+      • Doble Carne - $7.99
+      • Vegetariana - $6.50
+      • Especial de la Casa - $8.99
+      
+      **ACOMPAÑAMIENTOS:**
+      • Papas Fritas - $2.99
+      • Aros de Cebolla - $3.50
+      • Ensalada César - $4.25
+      • Nuggets (6 piezas) - $3.75
+      
+      **BEBIDAS:**
+      • Refresco (500ml) - $1.99
+      • Jugo Natural - $2.50
+      • Agua Mineral - $1.50
+      • Batido de Fresa - $3.25
+      
+      **POSTRES:**
+      • Helado - $2.99
+      • Brownie - $3.50
+      • Tarta de Queso - $4.25
+      
+      ¿Qué se te antoja hoy? 😊
+
+  utter_personalizar_hamburguesa:
+  - text: |
+      ¡Excelente elección! 🎯 ¿Cómo prefieres personalizar tu hamburguesa?
+      
+      • **Punto de cocción:** Poco hecha, Al punto, Bien hecha
+      • **Extra de queso:** +$1.00
+      • **¿Algún ingrediente que quieras quitar?**
+
+  utter_opciones_acompanamientos:
+  - text: |
+      🍟 **Para acompañar:**
+      • Papas Fritas (Normal/Grande +$1.00)
+      • Aros de Cebolla - $3.50
+      • Ensalada César - $4.25
+      • Nuggets (6 piezas) - $3.75
+      
+      ¿Qué aderezo prefieres? Ketchup, Mayonesa, Mostaza, Ranch
+
+  utter_opciones_bebidas:
+  - text: |
+      🥤 **Bebidas refrescantes:**
+      • Refresco (500ml) - $1.99
+      • Jugo Natural - $2.50
+      • Agua Mineral - $1.50
+      • Batido de Fresa - $3.25
+      
+      ¿Cuál te gustaría?
+
+#Pulir bien esto
+  utter_recomendacion:
+  - text: "🍔 **¡Te recomiendo nuestra Hamburguesa Especial de la Casa!** Es la favorita de nuestros clientes. Lleva doble carne, queso cheddar, tocino crujiente y nuestra salsa secreta. ¿Te animas a probarla?"
+  - text: "🌟 **Mi recomendación personal es la Hamburguesa Especial de la Casa** - ¡es un éxito garantizado! ¿Quieres que proceda con tu pedido o prefieres ver el menú completo?"
+  - text: "👑 **La más popular es la Hamburguesa de Pollo de la Casa**. Todos nuestros clientes la aman por su combinación de sabores. ¿Te gustaría ordenarla?"
+
+  utter_confirmar_pedido_completo:
+  - text: "¿Algo más que desees agregar a tu pedido? 🛒"
+  - text: "¿Eso sería todo por el momento?"
+  - text: "¿Quieres modificar algo de tu orden?"
+
+  utter_resumen_pedido:  # <- AQUÍ SE AGREGA
+  - text: "📋 **Resumen de tu pedido:** {pedido_actual}"
+  - text: "✅ **Esto es lo que has ordenado:** {pedido_actual}"
+
+  utter_opciones_entrega:
+  - text: "¿Prefieres recoger en tienda o delivery? 🚗 (+$2.50 delivery)"
+
+  utter_metodos_pago:
+  - text: |
+      💳 **Métodos de pago aceptados:**
+      • Efectivo
+      • Tarjeta de crédito/débito
+      • Transferencia bancaria
+      
+      ¿Cómo prefieres pagar?
+
+  utter_despedida_final:
+  - text: "¡Pedido confirmado! ✅ Número de orden: #{[random.randint(1000, 9999)]}"
+  - text: "⏱️ Tiempo estimado: 15-20 minutos"
+  - text: "¡Gracias por tu compra {nombre_cliente}! ¡Que disfrutes tu comida! 🍔✨"
+
+  utter_horarios:
+  - text: "🕚 Estamos abiertos de 11:00 am a 11:00 pm, todos los días. ¡Te esperamos!"
+
+  utter_promociones:
+  - text: |
+      🎉 **¡Promociones especiales!**
+      • Martes: 2x1 en hamburguesas
+      • Combo familiar: 2 hamburguesas + papas + bebidas = $15.99
+      • Viernes: Postre gratis en pedidos mayores a $20
+
+  utter_ingredientes:
+  - text: "🍅 Todas nuestras hamburguesas incluyen: pan artesanal, carne 100% res, lechuga fresca, tomate, cebolla y nuestra salsa especial secreta."
+
+  utter_manejo_quejas:
+  - text: "😔 Lamento escuchar eso {nombre_cliente}. ¿Puedes contarme más detalles?"
+  - text: "🔧 Vamos a solucionarlo inmediatamente. ¿Cuál es tu número de pedido?"
+  - text: "Ofrecemos reemplazo o reembolso según corresponda."
+
+  utter_info_nutricional:
+  - text: "🥗 Tenemos opciones vegetarianas y sin gluten disponibles. ¿Necesitas información específica sobre alérgenos?"
+
+  utter_animar:
+  - text: "😊 ¡Anímate {nombre_cliente}! Una hamburguesa deliciosa siempre mejora el día. ¿Te muestro nuestro menú?"
+  - text: "🍔 ¡La comida feliz existe! Déjame ayudarte a elegir algo delicioso."
+
+  utter_ofrecer_ayuda:
+  - text: "¿En qué más puedo ayudarte {nombre_cliente}?"
+
+  utter_adios:
+  - text: "¡Hasta luego {nombre_cliente}! Esperamos verte pronto 👋"
+  - text: "¡Que tengas un excelente día! ¡Vuelve pronto! 🍟"
+
+  utter_soy_bot:  # Cambiar el nombre aquí
+  - text: "Soy QuickBot, el asistente virtual de QuickBite 🍔 ¡Estoy aquí para ayudarte con tu pedido!"
+
+  utter_no_entendí:
+  - text: "🤔 No entendí eso. ¿Podrías repetirlo?"
+  - text: "Disculpa {nombre_cliente}, solo puedo ayudarte con pedidos de comida. ¿Qué querías ordenar?"
+  - text: "Vamos a intentarlo de nuevo. ¿Qué se te antoja hoy?"
+  - text: "Si necesitas ayuda humana, escribe 'agente' 👨‍💼"
+
+actions:
+  - action_guardar_nombre
+  - action_guardar_hamburguesa
+  - action_guardar_acompanamiento
+  - action_guardar_bebida
+  - action_procesar_entrega
+  - action_confirmar_pedido
+  - action_pedido_rapido
+  - action_completar_pedido
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

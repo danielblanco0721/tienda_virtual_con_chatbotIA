@@ -1,0 +1,298 @@
+version: "3.1"
+
+nlu:
+- intent: saludar
+  examples: |
+    - hola
+    - buenos días
+    - buenas tardes
+    - buenas noches
+    - ey
+    - qué tal
+    - saludos
+    - hola qué tal
+    - buen día
+
+- intent: despedir
+  examples: |
+    - adiós
+    - hasta luego
+    - nos vemos
+    - chao
+    - hasta pronto
+    - bye
+    - buena suerte
+    - que tengas un buen día
+
+- intent: afirmar
+  examples: |
+    - sí
+    - si
+    - claro
+    - por supuesto
+    - correcto
+    - de acuerdo
+    - ok
+    - está bien
+    - perfecto
+    - así será
+    - me parece bien
+
+- intent: negar
+  examples: |
+    - no
+    - para nada
+    - nunca
+    - no creo
+    - no me gusta
+    - de ninguna manera
+    - no gracias
+    - negativo
+
+- intent: buen_humor
+  examples: |
+    - estoy perfecto
+    - genial
+    - increíble
+    - me siento como un rey
+    - maravilloso
+    - me siento muy bien
+    - estoy genial
+    - estoy asombroso
+    - super emocionado
+    - extremadamente bien
+
+- intent: mal_humor
+  examples: |
+    - mi día fue horrible
+    - estoy triste
+    - no me siento muy bien
+    - estoy decepcionado
+    - super triste
+    - estoy muy triste
+    - triste
+    - muy triste
+    - infeliz
+    - no tan bien
+
+- intent: desafio_bot
+  examples: |
+    - eres un bot?
+    - eres un humano?
+    - estoy hablando con un bot?
+    - estoy hablando con un humano?
+
+# NUEVAS INTENCIONES ESPECÍFICAS PARA LA TIENDA
+- intent: pedir_menu
+  examples: |
+    - qué tienen de menú
+    - muéstrame el menú
+    - qué productos tienen
+    - quiero ver la carta
+    - qué hay para comer
+    - muestrame las categorías
+    - quiero ordenar comida
+    - qué ofrecen hoy
+    - dame el menú por favor
+    - me gustaría ver el menú
+    - pueden mostrarme la carta
+    - qué opciones tienen de comida
+    - enseñame el menú
+    - quiero ver qué hay para pedir
+    - muestrenme las opciones del menú
+    - necesito ver el menú
+    - podrías darme el menú
+    - me interesa ver la carta
+    - qué tienen disponible hoy
+    - cuál es el menú del día
+    - qué especialidades tienen
+    - me muestras el menú completo
+    - quiero conocer las opciones
+    - dígame qué hay en el menú
+    - me da el menú por favor
+    - deseo ver la carta de comidas
+    - qué platillos ofrecen
+    - muestrame todo lo que tienen
+    - quiero ver las especialidades
+    - cuéntame qué hay en el menú
+    - me interesa el menú
+    - puedes enseñarme la carta
+    - necesito el menú para ordenar
+    - qué hay disponible para ordenar
+    - dame a conocer el menú
+    - quiero revisar la carta
+    - muestrame las opciones disponibles
+    - qué pueden ofrecerme hoy
+    - me gustaría conocer el menú
+    - tienen menú para ver
+    - puedo ver el menú completo
+    - enseña el menú por favor
+    - quiero echar un vistazo al menú
+    - dame el listado de comidas
+    - qué tienen para almorzar/cenar
+    - muestrame lo que sirven
+    - cuáles son las opciones del menú
+    - me presentas el menú
+    - quiero ver qué me recomiendan
+    - dame detalles del menú
+    - qué hay en la carta hoy
+    - muestrame el menú actual
+    - quiero ver las promociones del menú
+
+- intent: pedir_recomendacion
+  examples: |
+    - qué me recomiendas
+    - cuál es tu recomendación
+    - qué es lo más popular
+    - qué pide la gente usualmente
+    - qué hamburguesa recomiendas
+    - cuál es la especialidad de la casa
+    - qué me sugieres ordenar
+    - dime tu recomendación
+    - qué es lo mejor que tienen
+    - recomiéndame algo
+    - qué me aconsejas pedir
+    - cuál es tu favorita
+    - qué hamburguesa me recomiendas
+    - qué es lo más rico
+    - qué sugieres para comer
+    - dime qué está bueno
+    - qué me recomiendas del menú
+    - cuál es el plato estrella
+    - qué es lo más vendido
+    - recomiéndame la mejor hamburguesa
+
+- intent: pedir_hamburguesas
+  examples: |
+    - quiero una hamburguesa
+    - qué hamburguesas tienen
+    - muestrame las hamburguesas
+    - opciones de hamburguesas
+    - hamburguesa doble
+    - hamburguesa pollo
+    - hamburguesa mixta
+
+- intent: pedir_acompanamientos
+  examples: |
+    - qué acompañamientos tienen
+    - papas fritas
+    - papas casco
+    - papas criollas
+    - quiero un acompañamiento
+
+- intent: pedir_bebidas
+  examples: |
+    - qué bebidas tienen
+    - quiero una bebida
+    - refresco
+    - gaseosa
+    - agua mineral
+    - malteada de fresa
+    - malteada de chocolate
+
+#Opcional pedir votacion grupo !IMPORTANTE¡
+- intent: pedir_postres
+  examples: |
+    - qué postres tienen
+    - quiero un postre
+    - helado
+    - brownie
+    - tarta de queso
+    - tienen postres
+
+- intent: proporcionar_nombre
+  examples: |
+    - me llamo [Juan](nombre)
+    - soy [María](nombre)
+    - mi nombre es [Carlos](nombre)
+    - [Ana](nombre)
+    - puedes llamarme [Luis](nombre)
+    - [Pedro](nombre)
+
+- intent: hacer_pedido
+  examples: |
+    - quiero hacer un pedido
+    - deseo ordenar
+    - quiero comprar
+    - me gustaría pedir comida
+    - cómo puedo ordenar
+    - quiero realizar un pedido
+    - quiero pedir comida
+    - deseo hacer un pedido
+    - me gustaría ordenar algo
+    - quiero comprar comida
+    - cómo hago un pedido
+    - quiero ordenar comida
+    - deseo pedir algo
+    - empezar pedido
+    - iniciar pedido
+    - comenzar a ordenar
+    - voy a ordenar
+    - quiero hacer una orden
+    - deseo realizar un pedido
+    - me gustaría comprar
+    - cómo ordeno
+    - quiero pedir hamburguesas
+    - deseo ordenar comida rápida
+    - estoy listo para ordenar
+    - puedo hacer mi pedido
+    - quiero realizar mi orden
+    - me gustaría hacer mi pedido
+    - deseo realizar una compra
+    - quiero ordenar ahora
+    - empezemos con el pedido
+    - iniciamos con la orden
+    - proceder con el pedido
+    - quiero hacer mi orden
+    - deseo comprar algo de comida
+    - me interesa ordenar
+    - quiero pedir algo para comer
+    - deseo realizar un pedido de comida
+    - cómo puedo hacer mi pedido
+    - quiero ordenar algo del menú
+    - estoy interesado en ordenar
+
+- intent: preguntar_horarios
+  examples: |
+    - a qué hora abren
+    - horario de atención
+    - hasta qué hora están abiertos
+    - qué días abren
+    - horario de cierre
+    - a qué hora cierran
+
+- intent: preguntar_promociones
+  examples: |
+    - tienen promociones
+    - hay descuentos
+    - qué ofertas tienen
+    - promociones del día
+    - tienen 2x1
+    - combo familiar
+
+- intent: preguntar_ingredientes
+  examples: |
+    - qué lleva la hamburguesa
+    - ingredientes
+    - tiene cebolla
+    - es picante
+    - qué salsas tienen
+    - información de ingredientes
+
+- intent: reportar_problema
+  examples: |
+    - tengo una queja
+    - mi pedido llegó mal
+    - quiero reportar un problema
+    - no estoy satisfecho
+    - llegó fría la comida
+    - faltó algo en mi pedido
+
+- intent: informacion_nutricional
+  examples: |
+    - información nutricional
+    - tienen opciones vegetarianas
+    - es sin gluten
+    - calorías de la hamburguesa
+    - opciones saludables
+    - para alérgicos
