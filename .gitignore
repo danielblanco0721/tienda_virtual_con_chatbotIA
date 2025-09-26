@@ -1,0 +1,32 @@
+# Entornos virtuales
+venv/
+env/
+ENV/
+virtualenv/
+
+# Archivos de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Entornos de desarrollo
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Archivos de base de datos (si usas SQLite)
+*.db
+*.sqlite3
+
+# Archivos de entorno (variables de entorno)
+.env
+.env.local
+
+# Logs
+*.log
+
+# Archivos temporales
+*.tmp
