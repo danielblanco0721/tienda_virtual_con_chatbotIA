@@ -41,6 +41,12 @@ rasa init
 # Iniciar shell de conversación
 rasa shell
 
+# Ejecutar primero la tienda web y luego ejecutar rasa el comando de abajo
+
+# Ejecutar el chatbot entorno de produccion/server
+- Para ejecutar ya terminado en el server sería esta intruccióN:
+    1. rasa run -m models --enable-api --cors "*" --debug
+
 
 ## 💬 Ejemplos de Interacción
 
