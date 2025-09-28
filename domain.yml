@@ -10,17 +10,20 @@ intents:
   - desafio_bot
   - pedir_menu
   - pedir_hamburguesas
+  - pedir_perros
+  - pedir_pizzas
   - pedir_acompanamientos
   - pedir_bebidas
-  - pedir_postres
+#  - pedir_postres
   - proporcionar_nombre
   - hacer_pedido
   - preguntar_horarios
   - preguntar_promociones
   - preguntar_ingredientes
   - reportar_problema
-  - informacion_nutricional
-  - pedir_recomendacion  # ← Agrega esta línea
+#  - informacion_nutricional
+  - pedir_recomendacion
+  - debug
 
 entities:
   - nombre
@@ -37,7 +40,7 @@ slots:
     type: text
     influence_conversation: true
     mappings:
-    - type: from_entity
+    - type: custom  # Cambia de 'from_entity' a 'custom'
       entity: nombre
   
   pedido_actual:
@@ -62,63 +65,142 @@ responses:
       🍔 **¡Tenemos estas deliciosas opciones para ti!** 🍔
       
       **HAMBURGUESAS:**
-      • Clásica - $5.99
-      • Doble Carne - $7.99
-      • Vegetariana - $6.50
-      • Especial de la Casa - $8.99
+      • Mixta - $25.000
+      • Doble Carne - $23.000
+      • Doble Pollo - $25.000
       
+      **PERROS CALIENTES:**
+      • Paisa - $20.000
+      • Mixto - $18.000
+      • Doble - $19.000
+      
+      **PIZZAS:**
+      • 3 Estaciones - $20.000
+      • Americana - $22.000
+      • Triple Pepperoni - $25.000
+
       **ACOMPAÑAMIENTOS:**
-      • Papas Fritas - $2.99
-      • Aros de Cebolla - $3.50
-      • Ensalada César - $4.25
-      • Nuggets (6 piezas) - $3.75
+      • Papas a la Francesa - $5.000
+      • Papas en Casco - $5.000
+      • Papas Criollas - $5.000
       
       **BEBIDAS:**
-      • Refresco (500ml) - $1.99
-      • Jugo Natural - $2.50
-      • Agua Mineral - $1.50
-      • Batido de Fresa - $3.25
+      • Gaseosa (400ml) - $4000
+      • Agua (500ml) - $5.000
+      • Batido de Fresa (473ml) - $9.000
       
-      **POSTRES:**
-      • Helado - $2.99
-      • Brownie - $3.50
-      • Tarta de Queso - $4.25
       
       ¿Qué se te antoja hoy? 😊
 
+  utter_opciones_perros:
+  - text: |
+      🌭 **¡Nuestros deliciosos Perros Calientes!**
+      
+      **PERROS CALIENTES:**
+      • Paisa - $20.000 (Salchicha, huevo, papas, queso, salsas)
+      • Mixto - $18.000 (Salchicha, carne molida, queso, piña)
+      • Doble - $19.000 (Doble salchicha, queso, tocino)
+      
+      ¿Cuál te gustaría? ¿Algún extra? 🥑
+
+  utter_personalizar_perro:
+  - text: |
+      ¡Excelente elección! 🌭 ¿Cómo prefieres tu perro caliente?
+      
+      • **Extras disponibles:**
+        - Queso extra +$2.000
+        - Tocino +$3.000
+        - Aguacate +$2.500
+        - Huevo +$1.500
+      
+      • **Nivel de picante:**
+        - Suave
+        - Medio  
+        - Picante
+        - Extremo
+
+  utter_opciones_pizzas:
+  - text: |
+      🍕 **¡Pizzas recién horneadas!**
+      
+      **PIZZAS (8 porciones):**
+      • 3 Estaciones - $20.000 (Jamón, champiñones, pimentón)
+      • Americana - $22.000 (Pepperoni, carne, tocino)
+      • Triple Pepperoni - $25.000 (Extra pepperoni)
+      
+      ¿Cuál se te antoja? 🧀
+
+  utter_personalizar_pizza:
+  - text: |
+      🍕 **Personaliza tu pizza:**
+      
+      • **Tamaño:**
+        - Personal (4 porciones) -$5.000
+        - Mediana (8 porciones) - Precio estándar
+        - Familiar (12 porciones) +$8.000
+      
+      • **Bordes:**
+        - Normal
+        - Relleno de queso +$4.000
+        - Relleno de chocolate +$5.000
+      
+      • **Extra queso: +$3.000**
+
+  utter_opciones_hamburguesas:
+  - text: |
+      🍔 **¡Nuestras deliciosas Hamburguesas!**
+      
+      **HAMBURGUESAS:**
+      • Mixta - $25.000 (Carne + pollo + tocineta)
+      • Doble Carne - $23.000 (Doble carne de res)
+      • Doble Pollo - $25.000 (Doble filete de pollo)
+      • Especial - $28.000 (Carne, pollo, tocineta, queso triple)
+      
+      ¿Cuál te gustaría? 🎯
+
   utter_personalizar_hamburguesa:
   - text: |
-      ¡Excelente elección! 🎯 ¿Cómo prefieres personalizar tu hamburguesa?
+      ¡Excelente elección! 🍔 ¿Cómo prefieres personalizar tu hamburguesa?
       
-      • **Punto de cocción:** Poco hecha, Al punto, Bien hecha
-      • **Extra de queso:** +$1.00
-      • **¿Algún ingrediente que quieras quitar?**
+      • **Punto de cocción:**
+        - Poco hecha
+        - Al punto
+        - Bien hecha
+      
+      • **Extras:**
+        - Queso extra +$2.000
+        - Tocineta +$3.000
+        - Aguacate +$2.500
+        - Huevo +$1.500
+      
+      • **Salsas extra:**
+        - BBQ
+        - Ajo
+        - Picante
+        - Ranch
 
   utter_opciones_acompanamientos:
   - text: |
       🍟 **Para acompañar:**
-      • Papas Fritas (Normal/Grande +$1.00)
-      • Aros de Cebolla - $3.50
-      • Ensalada César - $4.25
-      • Nuggets (6 piezas) - $3.75
+      • Papas a la Francesa - $5.000
+      • Papas en Casco - $5.000
+      • Papas Criollas - $5.000
       
       ¿Qué aderezo prefieres? Ketchup, Mayonesa, Mostaza, Ranch
 
   utter_opciones_bebidas:
   - text: |
       🥤 **Bebidas refrescantes:**
-      • Refresco (500ml) - $1.99
-      • Jugo Natural - $2.50
-      • Agua Mineral - $1.50
-      • Batido de Fresa - $3.25
+      • Gaseosa (400ml) - $4000
+      • Agua (500ml) - $5.000
+      • Batido de Fresa (473ml) - $9.000
       
       ¿Cuál te gustaría?
 
 #Pulir bien esto
   utter_recomendacion:
-  - text: "🍔 **¡Te recomiendo nuestra Hamburguesa Especial de la Casa!** Es la favorita de nuestros clientes. Lleva doble carne, queso cheddar, tocino crujiente y nuestra salsa secreta. ¿Te animas a probarla?"
-  - text: "🌟 **Mi recomendación personal es la Hamburguesa Especial de la Casa** - ¡es un éxito garantizado! ¿Quieres que proceda con tu pedido o prefieres ver el menú completo?"
-  - text: "👑 **La más popular es la Hamburguesa de Pollo de la Casa**. Todos nuestros clientes la aman por su combinación de sabores. ¿Te gustaría ordenarla?"
+  - text: "🍔 **¡Te recomiendo nuestra Hamburguesa Mixta!** Es la favorita, pero también tenemos 🌭 **Perro Paisa** y 🍕 **Pizza Triple Pepperoni** que son éxitos. ¿Qué te gustaría probar?"
+  - text: "🌟 **Mi recomendación personal:** Si quieres algo contundente → Hamburguesa Mixta 🍔, si prefieres algo rápido → Perro Paisa 🌭, o si buscas compartir → Pizza Triple Pepperoni 🍕. ¿Cuál te llama más la atención?"
 
   utter_confirmar_pedido_completo:
   - text: "¿Algo más que desees agregar a tu pedido? 🛒"
@@ -128,6 +210,15 @@ responses:
   utter_resumen_pedido:  # <- AQUÍ SE AGREGA
   - text: "📋 **Resumen de tu pedido:** {pedido_actual}"
   - text: "✅ **Esto es lo que has ordenado:** {pedido_actual}"
+
+  utter_ofrecer_menu_animado:
+  - text: "¡La comida feliz existe {nombre_cliente}! ¿Te muestro nuestro menú para alegrar tu día? 🍔"
+  - text: "Una deliciosa comida siempre mejora el ánimo {nombre_cliente}. ¿Quieres ver qué tenemos para ti? 😊"
+
+  utter_pedir_detalles_queja:
+  - text: "Para poder ayudarte mejor {nombre_cliente}, ¿podrías contarme más detalles sobre lo que pasó con tu pedido?"
+  - text: "Entiendo tu frustración {nombre_cliente}. ¿Qué salió mal exactamente con tu orden?"
+  - text: "Lamento escuchar eso {nombre_cliente}. ¿Podrías darme más información para solucionarlo?"
 
   utter_opciones_entrega:
   - text: "¿Prefieres recoger en tienda o delivery? 🚗 (+$2.50 delivery)"
@@ -143,7 +234,7 @@ responses:
 
   utter_despedida_final:
   - text: "¡Pedido confirmado! ✅ Número de orden: #{[random.randint(1000, 9999)]}"
-  - text: "⏱️ Tiempo estimado: 15-20 minutos"
+  - text: "⏱️ Tiempo estimado: 20-40 minutos"
   - text: "¡Gracias por tu compra {nombre_cliente}! ¡Que disfrutes tu comida! 🍔✨"
 
   utter_horarios:
@@ -152,24 +243,24 @@ responses:
   utter_promociones:
   - text: |
       🎉 **¡Promociones especiales!**
-      • Martes: 2x1 en hamburguesas
-      • Combo familiar: 2 hamburguesas + papas + bebidas = $15.99
-      • Viernes: Postre gratis en pedidos mayores a $20
+      • Martes: 2x1 en perros calientes
+      • Combo familiar: 2 hamburguesas + papas + bebidas = $65.000
+      • Viernes: Pizza al 30% de descuento
 
   utter_ingredientes:
-  - text: "🍅 Todas nuestras hamburguesas incluyen: pan artesanal, carne 100% res, lechuga fresca, tomate, cebolla y nuestra salsa especial secreta."
+  - text: "🍅 La gran mayoria de nuestras hamburguesas incluyen: pan artesanal, carne 100% res, lechuga fresca, tomate, cebolla y nuestra salsa especial secreta."
 
   utter_manejo_quejas:
   - text: "😔 Lamento escuchar eso {nombre_cliente}. ¿Puedes contarme más detalles?"
   - text: "🔧 Vamos a solucionarlo inmediatamente. ¿Cuál es tu número de pedido?"
   - text: "Ofrecemos reemplazo o reembolso según corresponda."
 
-  utter_info_nutricional:
-  - text: "🥗 Tenemos opciones vegetarianas y sin gluten disponibles. ¿Necesitas información específica sobre alérgenos?"
+  #utter_info_nutricional:
+  #- text: "🥗 Tenemos opciones vegetarianas y sin gluten disponibles. ¿Necesitas información específica sobre alérgenos?"
 
   utter_animar:
   - text: "😊 ¡Anímate {nombre_cliente}! Una hamburguesa deliciosa siempre mejora el día. ¿Te muestro nuestro menú?"
-  - text: "🍔 ¡La comida feliz existe! Déjame ayudarte a elegir algo delicioso."
+  - text: "🍔 ¡La comida feliz existe {nombre_cliente}! Déjame ayudarte a elegir algo delicioso."  # ✅ Agregar {nombre_cliente}
 
   utter_ofrecer_ayuda:
   - text: "¿En qué más puedo ayudarte {nombre_cliente}?"
@@ -188,14 +279,24 @@ responses:
   - text: "Si necesitas ayuda humana, escribe 'agente' 👨‍💼"
 
 actions:
+  - utter_opciones_hamburguesas
+  - utter_personalizar_hamburguesa
+  - utter_opciones_perros
+  - utter_personalizar_perro
+  - utter_opciones_pizzas
+  - utter_personalizar_pizza
+  - utter_recomendacion
   - action_guardar_nombre
+  - action_debug_slot   # Solo esta y las utter_* son necesarias
   - action_guardar_hamburguesa
   - action_guardar_acompanamiento
   - action_guardar_bebida
   - action_procesar_entrega
   - action_confirmar_pedido
-  - action_pedido_rapido
-  - action_completar_pedido
+  - action_guardar_perro
+  - action_guardar_pizza
+  
+
 
 session_config:
   session_expiration_time: 60

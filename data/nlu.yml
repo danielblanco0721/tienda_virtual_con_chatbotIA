@@ -49,31 +49,40 @@ nlu:
     - no gracias
     - negativo
 
-- intent: buen_humor
-  examples: |
-    - estoy perfecto
-    - genial
-    - increíble
-    - me siento como un rey
-    - maravilloso
-    - me siento muy bien
-    - estoy genial
-    - estoy asombroso
-    - super emocionado
-    - extremadamente bien
-
 - intent: mal_humor
   examples: |
-    - mi día fue horrible
     - estoy triste
-    - no me siento muy bien
-    - estoy decepcionado
-    - super triste
     - estoy muy triste
-    - triste
-    - muy triste
-    - infeliz
-    - no tan bien
+    - me siento triste
+    - tengo mal humor
+    - no estoy de buen humor
+    - estoy deprimido
+    - me siento mal
+    - hoy estoy triste
+    - qué día tan horrible
+    - no me siento bien emocionalmente
+
+- intent: buen_humor
+  examples: |
+    - estoy feliz
+    - estoy muy feliz
+    - me siento feliz
+    - tengo buen humor
+    - estoy de buen humor
+    - me siento excelente
+    - estoy contento
+    - hoy estoy feliz
+    - qué día tan maravilloso
+    - me siento genial emocionalmente
+
+- intent: debug
+  examples: |
+    - debug
+    - mostrar debug
+    - ver slot
+    - test
+    - probar
+    - depurar
 
 - intent: desafio_bot
   examples: |
@@ -171,6 +180,44 @@ nlu:
     - hamburguesa doble
     - hamburguesa pollo
     - hamburguesa mixta
+    - hamburguesa especial
+    - quiero ordenar hamburguesa
+    - tienen hamburguesas
+    - me gustaría una hamburguesa
+    - hamburguesa con queso
+    - hamburguesa con tocineta
+
+- intent: pedir_perros
+  examples: |
+    - quiero un perro caliente
+    - qué perros tienen
+    - muestrame los perros calientes
+    - opciones de perros
+    - perro paisa
+    - perro mixto
+    - perro especial
+    - quiero un hot dog
+    - tienen perros calientes
+    - me gustaría un perro
+    - quiero ordenar un perro
+    - perro con todo
+    - perro caliente doble
+
+- intent: pedir_pizzas
+  examples: |
+    - quiero una pizza
+    - qué pizzas tienen
+    - muestrame las pizzas
+    - opciones de pizza
+    - pizza hawaiana
+    - pizza pepperoni
+    - pizza tres estaciones
+    - quiero ordenar pizza
+    - tienen pizzas
+    - me gustaría una pizza
+    - pizza mediana
+    - pizza familiar
+    - pizza vegetariana
 
 - intent: pedir_acompanamientos
   examples: |
@@ -191,14 +238,14 @@ nlu:
     - malteada de chocolate
 
 #Opcional pedir votacion grupo !IMPORTANTE¡
-- intent: pedir_postres
-  examples: |
-    - qué postres tienen
-    - quiero un postre
-    - helado
-    - brownie
-    - tarta de queso
-    - tienen postres
+#- intent: pedir_postres
+#  examples: |
+#    - qué postres tienen
+#    - quiero un postre
+#    - helado
+#    - brownie
+#    - tarta de queso
+#    - tienen postres
 
 - intent: proporcionar_nombre
   examples: |
@@ -208,6 +255,33 @@ nlu:
     - [Ana](nombre)
     - puedes llamarme [Luis](nombre)
     - [Pedro](nombre)
+    - me conocen como [Andrea](nombre)
+    - me dicen [Roberto](nombre)
+    - me registré como [Daniela](nombre)
+    - para el pedido soy [Miguel](nombre)
+    - [Sofia](nombre)
+    - [Diego](nombre)
+    - [Valentina](nombre)
+    - [Javier](nombre)
+    - [Camila](nombre)
+    - [Alejandro](nombre)
+    - [Laura](nombre)
+    - [David](nombre)
+    - [Isabella](nombre)
+    - [Andres](nombre)  # ¡Agrega este específicamente!
+    - me llamo [Andres](nombre)
+    - soy [Andres](nombre)
+    - mi nombre es [Andres](nombre)
+    - [Andres](nombre) para el pedido
+    - el nombre es [Andres](nombre)
+    - ponme como [Andres](nombre)
+
+- intent: proporcionar_nombre_queja
+  examples: |
+    - me llamo [Juan](nombre) y tengo un problema
+    - soy [María](nombre), mi pedido llegó mal
+    - [Carlos](nombre), quiero reportar un issue
+    - [Ana](nombre) - el pedido llegó incompleto
 
 - intent: hacer_pedido
   examples: |
@@ -288,11 +362,11 @@ nlu:
     - llegó fría la comida
     - faltó algo en mi pedido
 
-- intent: informacion_nutricional
-  examples: |
-    - información nutricional
-    - tienen opciones vegetarianas
-    - es sin gluten
-    - calorías de la hamburguesa
-    - opciones saludables
-    - para alérgicos
+#- intent: informacion_nutricional
+#  examples: |
+#    - información nutricional
+#    - tienen opciones vegetarianas
+#    - es sin gluten
+#    - calorías de la hamburguesa
+#    - opciones saludables
+#    - para alérgicos

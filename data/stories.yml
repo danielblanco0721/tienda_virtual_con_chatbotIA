@@ -13,7 +13,9 @@ stories:
   - action: action_guardar_nombre
   - action: utter_menu_principal
   - intent: pedir_hamburguesas
-  - action: utter_personalizar_hamburguesa
+  - action: utter_opciones_hamburguesas  # CAMBIADO: mostrar opciones primero
+  - intent: afirmar
+  - action: utter_personalizar_hamburguesa  # LUEGO personalizar
   - intent: afirmar
   - action: action_guardar_hamburguesa
   - intent: pedir_acompanamientos
@@ -49,25 +51,25 @@ stories:
   - action: utter_promociones
 
 
-- story: Manejo de quejas
+- story: Manejo de quejas específico
   steps:
   - intent: reportar_problema
   - action: utter_manejo_quejas
-  - intent: proporcionar_nombre
+  - intent: proporcionar_nombre  # Intent diferente
+    entities:
+    - nombre
   - action: action_guardar_nombre
-  - action: utter_ofrecer_ayuda
-  - intent: afirmar
-  - action: utter_menu_principal
+  - action: utter_pedir_detalles_queja  # Nueva acción más específica
 
-- story: Usuario de mal humor que se anima
-  steps:
-  - intent: saludar
-  - action: utter_bienvenida
-  - intent: mal_humor
-  - action: utter_animar
-  - action: utter_ofrecer_ayuda
-  - intent: afirmar
-  - action: utter_menu_principal
+#- story: Usuario de mal humor que se anima
+#  steps:
+#  - intent: saludar
+#  - action: utter_bienvenida
+#  - intent: mal_humor
+#  - action: utter_animar
+#  - action: utter_ofrecer_menu_animado  # Nueva acción específica
+#  - intent: afirmar
+#  - action: utter_menu_principal
 
 - story: Usuario pide recomendación
   steps:
@@ -97,8 +99,39 @@ stories:
   - intent: negar
   - action: utter_menu_principal  # Muestra el menú completo
 
-- story: Usuario afirma después de recomendación
+- story: Flujo completo hamburguesa con opciones
   steps:
+  - intent: pedir_hamburguesas
+  - action: utter_opciones_hamburguesas
   - intent: afirmar
   - action: utter_personalizar_hamburguesa
-    # Esta story se activará cuando el usuario diga "sí" después de una recomendación
+  - intent: afirmar
+  - action: action_guardar_hamburguesa
+
+# FLUJO DE PERRO COMPLETO  
+- story: Flujo completo perro con opciones
+  steps:
+  - intent: pedir_perros
+  - action: utter_opciones_perros
+  - intent: afirmar
+  - action: utter_personalizar_perro
+  - intent: afirmar
+  - action: action_guardar_perro
+
+# FLUJO DE PIZZA COMPLETO
+- story: Flujo completo pizza con opciones
+  steps:
+  - intent: pedir_pizzas
+  - action: utter_opciones_pizzas
+  - intent: afirmar
+  - action: utter_personalizar_pizza
+  - intent: afirmar
+  - action: action_guardar_pizza
+
+# FLUJO DE RECOMENDACIÓN COMPLETO
+- story: Flujo recomendación a personalización
+  steps:
+  - intent: pedir_recomendacion
+  - action: utter_recomendacion
+  - intent: afirmar
+  - action: utter_personalizar_hamburguesa

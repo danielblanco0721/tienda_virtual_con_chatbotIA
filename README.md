@@ -44,8 +44,14 @@ rasa shell
 # Ejecutar primero la tienda web y luego ejecutar rasa el comando de abajo
 
 # Ejecutar el chatbot entorno de produccion/server
+
+## Arquitectura obligatoria de Rasa:
+# Terminal 1 - Servidor de Acciones:
 - Para ejecutar ya terminado en el server sería esta intruccióN:
-    1. rasa run -m models --enable-api --cors "*" --debug
+- rasa run actions
+
+# Terminal 2 - Servidor Principal de Rasa:
+1. rasa run -m models --enable-api --cors "*" --debug --endpoints endpoints.yml
 
 
 ## 💬 Ejemplos de Interacción

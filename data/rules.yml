@@ -1,15 +1,44 @@
 version: "3.1"
 
 rules:
+- rule: Responder a saludo
+  steps:
+  - intent: saludar
+  - action: utter_bienvenida
+
+- rule: Responder a mal humor
+  steps:
+  - intent: mal_humor
+  - action: utter_animar
+
+- rule: Responder a buen humor
+  steps:
+  - intent: buen_humor
+  - action: utter_bienvenida
+
+- rule: Responder a debug
+  steps:
+  - intent: debug
+  - action: action_debug_slot
+
+- rule: Procesar nombre después de pedirlo
+  steps:
+  - action: utter_pedir_nombre
+  - intent: proporcionar_nombre
+    entities:
+    - nombre
+  - action: action_guardar_nombre
+  - action: utter_menu_principal
+
 - rule: Despedirse cuando el usuario se despida
   steps:
   - intent: despedir
   - action: utter_adios
 
-- rule: Responder sobre ser bot  # CAMBIAR ESTA REGLA
+- rule: Responder sobre ser bot
   steps:
   - intent: desafio_bot
-  - action: utter_soy_bot # Cambiar a utter_soy_bot  
+  - action: utter_soy_bot
 
 - rule: Proporcionar menú inmediatamente
   steps:
@@ -26,7 +55,6 @@ rules:
   - intent: preguntar_promociones
   - action: utter_promociones
 
-# AGREGA ESTA NUEVA REGLA:
 - rule: Iniciar proceso de pedido
   steps:
   - intent: hacer_pedido
@@ -38,15 +66,22 @@ rules:
   - intent: nlu_fallback
   - action: utter_no_entendí
 
-#- rule: Continuar pedido después de recomendación
-#  steps:
-#  - intent: pedir_recomendacion
-#  - action: utter_recomendacion
-#  - intent: afirmar
-#  - action: utter_personalizar_hamburguesa
+- rule: Mostrar hamburguesas inmediatamente
+  steps:
+  - intent: pedir_hamburguesas
+  - action: utter_opciones_hamburguesas
 
-#Validar
-#- rule: Confirmar pedido completado
-#  steps:
-#  - intent: afirmar
-#  - action: utter_resumen_pedido
+- rule: Mostrar perros inmediatamente
+  steps:
+  - intent: pedir_perros
+  - action: utter_opciones_perros
+
+- rule: Mostrar pizzas inmediatamente
+  steps:
+  - intent: pedir_pizzas
+  - action: utter_opciones_pizzas
+
+- rule: Dar recomendación inicial
+  steps:
+  - intent: pedir_recomendacion
+  - action: utter_recomendacion
